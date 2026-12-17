@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Team15 Password Manager
 
 Team15 Password Manager is a beginner-friendly Python project for a password
@@ -44,3 +45,7 @@ application functionality has been implemented yet.
 
 The application is a project scaffold only; it is not runnable until its
 functionality is implemented.
+=======
+# team-15
+Project repository for Team 15
+>>>>>>> b44c5e941631ed31dfe0898a2dc8fe8a0a1753da
