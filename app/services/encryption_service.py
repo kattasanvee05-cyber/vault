@@ -1,5 +1,3 @@
-<<<<<<< Updated upstream
-=======
 from __future__ import annotations
 
 import json
@@ -253,4 +251,4 @@ def clear_all_keys() -> None:
     with _KEY_STORE_LOCK:
         _VAULT_KEY_STORE.clear()
         _PENDING_KEY_STORE.clear()
->>>>>>> Stashed changes
+

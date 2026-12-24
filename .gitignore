@@ -27,3 +27,6 @@ ENV/
 .idea/
 .DS_Store
 Thumbs.db
+# Local Python environment folders
+Lib/
+Scripts/
