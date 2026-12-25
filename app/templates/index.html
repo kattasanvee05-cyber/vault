@@ -3,108 +3,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vaultify | Secure Password Manager</title>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <meta name="description" content="Keep your passwords organized and protected with Vaultify, your secure password manager.">
+    <title>Vaultify | Your passwords, protected</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
 </head>
-<body>
+<body class="landing-page">
+    <header class="landing-nav">
+        <a class="landing-brand" href="{{ url_for('index') }}" aria-label="Vaultify home">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+                <rect x="2" y="2" width="36" height="36" rx="12"></rect>
+                <path d="M13 18v-3a7 7 0 0 1 14 0v3m-16 0h18v13H11z"></path>
+                <circle cx="20" cy="24" r="2"></circle>
+                <path d="M20 26v2"></path>
+            </svg>
+            <span>Vaultify</span>
+        </a>
 
-    <header class="navbar">
-        <div class="logo">🔐 Vaultify</div>
-
-        <nav>
-            <a href="#home">Home</a>
+        <nav class="landing-links" aria-label="Main navigation">
             <a href="#features">Features</a>
-            <a href="#about">About</a>
+            <a href="#how-it-works">How it works</a>
         </nav>
 
-        <div class="nav-buttons">
-           <a href="/login.html" class="btn login-btn">Login</a>
-           <a href="/register.html" class="btn signup-btn">Get Started</a>
+        <div class="landing-actions">
+            <a class="landing-login" href="{{ url_for('auth.login') }}">Log in</a>
+            <a class="landing-button landing-button-small" href="{{ url_for('auth.register') }}">Create account</a>
         </div>
     </header>
 
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <span class="tag">YOUR DIGITAL SECURITY PARTNER</span>
-
-            <h1>Your Passwords.<br>
-                <span>Your Security.</span><br>
-                One Secure Vault.
-            </h1>
-
-            <p>
-                Store, manage and protect all your passwords in one place.
-                Experience smarter digital security with encrypted storage
-                and cloud backup.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="/register.html" class="btn signup-btn">Create Free Account →</a>
-                <a href="#features" class="btn secondary-btn">Explore Features</a>
+    <main>
+        <section class="landing-hero">
+            <div class="landing-hero-copy">
+                <span class="landing-eyebrow"><span></span> A calmer way to stay secure</span>
+                <h1>Every password,<br>in its <span>right place.</span></h1>
+                <p class="landing-intro">
+                    Keep your logins organized in one encrypted vault, create stronger passwords,
+                    and add another layer of protection to your account.
+                </p>
+                <div class="landing-hero-actions">
+                    <a class="landing-button" href="{{ url_for('auth.register') }}">
+                        Create your account
+                        <span aria-hidden="true">→</span>
+                    </a>
+                    <a class="landing-text-link" href="{{ url_for('auth.login') }}">Already have an account? Log in</a>
+                </div>
+                <div class="landing-trust">
+                    <span class="landing-trust-icon" aria-hidden="true">✓</span>
+                    Encrypted vault
+                    <span class="landing-trust-divider" aria-hidden="true"></span>
+                    TOTP two-factor authentication
+                </div>
             </div>
 
-            <div class="trust-text">
-                🛡️ Secure Storage &nbsp; • &nbsp; ☁️ Cloud Backup &nbsp; • &nbsp; 🔑 Password Generator
+            <div class="landing-illustration" role="img" aria-label="Illustration of a secure password vault">
+                <div class="landing-orbit landing-orbit-one"></div>
+                <div class="landing-orbit landing-orbit-two"></div>
+                <div class="landing-vault-window">
+                    <div class="landing-window-bar">
+                        <div class="landing-window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <span>YOUR VAULT</span>
+                        <span class="landing-window-lock" aria-label="Locked">●</span>
+                    </div>
+                    <div class="landing-window-content">
+                        <div class="landing-vault-heading">
+                            <div>
+                                <span class="landing-muted-label">PERSONAL SPACE</span>
+                                <h2>Welcome to your vault</h2>
+                            </div>
+                            <span class="landing-shield" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3Zm-3 9 2 2 4-4"></path></svg>
+                            </span>
+                        </div>
+                        <div class="landing-vault-entry">
+                            <span class="landing-entry-mark landing-mark-blue" aria-hidden="true">G</span>
+                            <span class="landing-entry-name"><strong>Email</strong><small>••••••••••••</small></span>
+                            <span class="landing-entry-dots" aria-hidden="true">•••</span>
+                        </div>
+                        <div class="landing-vault-entry">
+                            <span class="landing-entry-mark landing-mark-violet" aria-hidden="true">W</span>
+                            <span class="landing-entry-name"><strong>Workspace</strong><small>••••••••••••</small></span>
+                            <span class="landing-entry-dots" aria-hidden="true">•••</span>
+                        </div>
+                        <div class="landing-vault-entry">
+                            <span class="landing-entry-mark landing-mark-green" aria-hidden="true">S</span>
+                            <span class="landing-entry-name"><strong>Social</strong><small>••••••••••••</small></span>
+                            <span class="landing-entry-dots" aria-hidden="true">•••</span>
+                        </div>
+                        <div class="landing-window-footer">
+                            <span><i></i> Vault encrypted</span>
+                            <span>3 items</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="landing-float-card">
+                    <span class="landing-float-check" aria-hidden="true">✓</span>
+                    <span><strong>Protected</strong><small>Your vault is secure</small></span>
+                </div>
+                <div class="landing-spark landing-spark-one" aria-hidden="true">✦</div>
+                <div class="landing-spark landing-spark-two" aria-hidden="true">✧</div>
             </div>
-        </div>
+        </section>
 
-        <div class="hero-visual">
-            <div class="vault-card">
-                <div class="vault-icon">🔐</div>
-                <h2>Your Vault is Protected</h2>
-                <p>All your passwords, secured in one place.</p>
-
-                <div class="security-item">✓ Encrypted Password Storage</div>
-                <div class="security-item">✓ Two-Factor Authentication</div>
-                <div class="security-item">✓ Secure Cloud Backup</div>
-
-                <div class="vault-status">● Your security matters</div>
-            </div>
-        </div>
-    </section>
-
-    <section class="features" id="features">
-        <div class="section-heading">
-            <span class="tag">WHY CHOOSE VAULTIFY?</span>
-            <h2>Security Made Simple</h2>
-            <p>Everything you need to keep your digital identity safe.</p>
-        </div>
-
-        <div class="feature-container">
-            <div class="feature-card">
-                <div class="feature-icon">🔒</div>
-                <h3>Secure Password Storage</h3>
-                <p>Keep your credentials organized in a protected digital vault.</p>
+        <section class="landing-features" id="features">
+            <div class="landing-section-heading">
+                <span class="landing-eyebrow"><span></span> Security that fits your day</span>
+                <h2>Simple tools. Stronger habits.</h2>
+                <p>Everything you need to manage and protect your passwords, together in one place.</p>
             </div>
 
-            <div class="feature-card">
-                <div class="feature-icon">🔑</div>
-                <h3>Password Generator</h3>
-                <p>Create strong and unique passwords for your accounts.</p>
+            <div class="landing-feature-grid">
+                <article class="landing-feature-card">
+                    <span class="landing-feature-icon landing-icon-vault" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"></path></svg>
+                    </span>
+                    <h3>Encrypted vault</h3>
+                    <p>Your saved credentials are encrypted and organized in a vault you unlock with your master password.</p>
+                </article>
+                <article class="landing-feature-card">
+                    <span class="landing-feature-icon landing-icon-generator" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"></path><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"></path></svg>
+                    </span>
+                    <h3>Password generator</h3>
+                    <p>Generate strong, random passwords and choose the length and character types that suit each account.</p>
+                </article>
+                <article class="landing-feature-card">
+                    <span class="landing-feature-icon landing-icon-auth" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                    </span>
+                    <h3>Two-factor authentication</h3>
+                    <p>Use time-based one-time codes to add an extra verification step when signing in to your account.</p>
+                </article>
+                <article class="landing-feature-card">
+                    <span class="landing-feature-icon landing-icon-backup" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"></path><path d="M12 11v7m-3-3 3 3 3-3"></path></svg>
+                    </span>
+                    <h3>Automatic cloud backup</h3>
+                    <p>When cloud storage is configured, vault changes can be backed up automatically as encrypted files.</p>
+                </article>
             </div>
+        </section>
 
-            <div class="feature-card">
-                <div class="feature-icon">🛡️</div>
-                <h3>Two-Factor Authentication</h3>
-                <p>Add another layer of protection to your account.</p>
+        <section class="landing-closer" id="how-it-works">
+            <div class="landing-closer-copy">
+                <span class="landing-eyebrow"><span></span> One less thing to worry about</span>
+                <h2>Make room for what matters.</h2>
+                <p>Start with a secure account, then keep your digital life a little more organized.</p>
             </div>
+            <a class="landing-button" href="{{ url_for('auth.register') }}">Create your account <span aria-hidden="true">→</span></a>
+        </section>
+    </main>
 
-            <div class="feature-card">
-                <div class="feature-icon">☁️</div>
-                <h3>Cloud Backup</h3>
-                <p>Keep secure backups of your vault in cloud storage.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="about" id="about">
-        <h2>Take Control of Your Digital Security</h2>
-        <p>
-            One vault. Stronger passwords. Better protection.
-            Make password management easier and more secure.
-        </p>
-        <a href="/register.html" class="btn signup-btn">Get Started</a>
-    </section>
-
+    <footer class="landing-footer">
+        <a class="landing-brand" href="{{ url_for('index') }}">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+                <rect x="2" y="2" width="36" height="36" rx="12"></rect>
+                <path d="M13 18v-3a7 7 0 0 1 14 0v3m-16 0h18v13H11z"></path>
+                <circle cx="20" cy="24" r="2"></circle>
+                <path d="M20 26v2"></path>
+            </svg>
+            <span>Vaultify</span>
+        </a>
+        <p>Your passwords, protected.</p>
+    </footer>
 </body>
 </html>

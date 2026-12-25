@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import secrets
 
-from flask import Blueprint, flash, g, jsonify, redirect, render_template, request, session, url_for
+from flask import Blueprint, flash, jsonify, redirect, render_template, request, session, url_for
 from psycopg.errors import UniqueViolation
 
 from app.routes.common import wants_json
@@ -59,13 +59,6 @@ def _auth_success(message: str, next_url: str, status: int = 200):
         return jsonify({"ok": True, "message": message, "next_url": next_url}), status
     flash(message, "success")
     return redirect(next_url)
-
-
-@auth_bp.route("/")
-def index():
-    if g.get("vault_unlocked"):
-        return redirect(url_for("vault.vault_view"))
-    return redirect(url_for("auth.login"))
 
 
 @auth_bp.route("/register", methods=["GET", "POST"])
