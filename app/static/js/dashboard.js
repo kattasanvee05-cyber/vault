@@ -14,6 +14,52 @@ document.addEventListener("DOMContentLoaded", function () {
         message.style.color = isError ? "#ff6b6b" : "#65e5cb";
     }
 
+    function formatActivityTime(value) {
+        if (!value) return "Unknown";
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "Unknown";
+        return date.toLocaleString([], {
+            month: "short",
+            day: "numeric",
+            hour: "numeric",
+            minute: "2-digit"
+        });
+    }
+
+    function updateActivitySummary(credentials) {
+        const recentlyAdded = [...credentials].sort(
+            (a, b) => new Date(b.created_at) - new Date(a.created_at)
+        )[0];
+        const lastUpdated = [...credentials].sort(
+            (a, b) => new Date(b.updated_at) - new Date(a.updated_at)
+        )[0];
+
+        if (recentlyAdded) {
+            document.getElementById("recentlyAdded").textContent = recentlyAdded.name;
+            document.getElementById("recentlyAddedTime").textContent =
+                `Added ${formatActivityTime(recentlyAdded.created_at)}`;
+        }
+        if (lastUpdated) {
+            document.getElementById("lastUpdated").textContent = lastUpdated.name;
+            document.getElementById("lastUpdatedTime").textContent =
+                `Updated ${formatActivityTime(lastUpdated.updated_at)}`;
+        }
+
+        let copyActivity = [];
+        try {
+            copyActivity = JSON.parse(localStorage.getItem("vaultify_copy_activity") || "[]");
+        } catch (error) {
+            copyActivity = [];
+        }
+        const recentCopies = copyActivity.filter(item =>
+            Date.now() - new Date(item.timestamp).getTime() < 24 * 60 * 60 * 1000
+        );
+        document.getElementById("recentCopyCount").textContent = recentCopies.length;
+        document.getElementById("recentCopyDetail").textContent = recentCopies.length
+            ? `Last copied ${formatActivityTime(recentCopies[0].timestamp)}`
+            : "No passwords copied in the last 24 hours";
+    }
+
     async function loadCredentials() {
         const response = await fetch("/api/credentials", { headers: { "Accept": "application/json" } });
         const result = await response.json();
@@ -24,6 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.querySelectorAll(".credential-card").forEach(card => card.remove());
         const credentials = result.credentials;
         summaryNumbers[0].textContent = credentials.length;
+        updateActivitySummary(credentials);
         try {
             const securityResponse = await fetch("/api/security-report", {
                 headers: { "Accept": "application/json" }

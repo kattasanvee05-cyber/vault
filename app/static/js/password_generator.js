@@ -5,6 +5,7 @@ const lengthValue = document.getElementById("lengthValue");
 const generateButton = document.getElementById("generatePassword");
 const copyButton = document.getElementById("copyPassword");
 const message = document.getElementById("generatorMessage");
+const clipboardClearSeconds = 20;
 
 function secureRandomIndex(max) {
     const limit = Math.floor(0x100000000 / max) * max;
@@ -75,8 +76,44 @@ copyButton.addEventListener("click", async () => {
     }
 
     try {
-        await navigator.clipboard.writeText(passwordOutput.value);
-        message.textContent = "Password copied successfully!";
+        const password = passwordOutput.value;
+        await navigator.clipboard.writeText(password);
+        let activity = [];
+        try {
+            activity = JSON.parse(localStorage.getItem("vaultify_copy_activity") || "[]");
+        } catch (error) {
+            activity = [];
+        }
+        activity.unshift({ name: "Password Generator", timestamp: new Date().toISOString() });
+        localStorage.setItem("vaultify_copy_activity", JSON.stringify(activity.slice(0, 50)));
+
+        let remaining = clipboardClearSeconds;
+        message.textContent = `Password copied. Clipboard clears in ${remaining} seconds.`;
+        const countdown = window.setInterval(() => {
+            remaining -= 1;
+            if (remaining > 0) {
+                message.textContent = `Password copied. Clipboard clears in ${remaining} seconds.`;
+            } else {
+                window.clearInterval(countdown);
+            }
+        }, 1000);
+
+        window.setTimeout(async () => {
+            try {
+                if (typeof navigator.clipboard.readText === "function") {
+                    const currentValue = await navigator.clipboard.readText();
+                    if (currentValue === password) {
+                        await navigator.clipboard.writeText("");
+                        message.textContent = "Clipboard cleared for your security.";
+                    }
+                } else {
+                    await navigator.clipboard.writeText("");
+                    message.textContent = "Clipboard cleared for your security.";
+                }
+            } catch (error) {
+                // Do not overwrite newer clipboard content when verification is unavailable.
+            }
+        }, clipboardClearSeconds * 1000);
     } catch (error) {
         message.textContent = "Copy failed. Please copy the password manually.";
     }

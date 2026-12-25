@@ -10,6 +10,50 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let credentials = [];
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || "";
+    const clipboardClearSeconds = 20;
+
+    function recordCopyActivity(name) {
+        let activity = [];
+        try {
+            activity = JSON.parse(localStorage.getItem("vaultify_copy_activity") || "[]");
+        } catch (error) {
+            activity = [];
+        }
+        activity.unshift({ name, timestamp: new Date().toISOString() });
+        localStorage.setItem("vaultify_copy_activity", JSON.stringify(activity.slice(0, 50)));
+    }
+
+    async function copyAndAutoClear(password, button) {
+        await navigator.clipboard.writeText(password);
+        recordCopyActivity(button.dataset.credentialName || "Credential");
+
+        let remaining = clipboardClearSeconds;
+        button.textContent = `Copied! Clears in ${remaining}s`;
+        const countdown = window.setInterval(() => {
+            remaining -= 1;
+            if (remaining > 0) {
+                button.textContent = `Copied! Clears in ${remaining}s`;
+            } else {
+                window.clearInterval(countdown);
+                button.textContent = "Copy Password";
+            }
+        }, 1000);
+
+        window.setTimeout(async () => {
+            try {
+                if (typeof navigator.clipboard.readText === "function") {
+                    const currentValue = await navigator.clipboard.readText();
+                    if (currentValue === password) {
+                        await navigator.clipboard.writeText("");
+                    }
+                } else {
+                    await navigator.clipboard.writeText("");
+                }
+            } catch (error) {
+                // If the browser blocks clipboard verification, leave newer clipboard content untouched.
+            }
+        }, clipboardClearSeconds * 1000);
+    }
 
     async function api(url, options = {}) {
         const headers = {
@@ -119,12 +163,11 @@ document.addEventListener("DOMContentLoaded", function () {
             const copyButton = document.createElement("button");
             copyButton.type = "button";
             copyButton.textContent = "Copy Password";
+            copyButton.dataset.credentialName = credential.name;
             copyButton.addEventListener("click", async () => {
                 try {
                     const result = await api(`/vault/credentials/${credential.id}/reveal`);
-                    await navigator.clipboard.writeText(result.credential.password);
-                    copyButton.textContent = "Copied!";
-                    window.setTimeout(() => { copyButton.textContent = "Copy Password"; }, 1500);
+                    await copyAndAutoClear(result.credential.password, copyButton);
                 } catch (error) {
                     message.textContent = error.message || "Unable to copy the password.";
                 }

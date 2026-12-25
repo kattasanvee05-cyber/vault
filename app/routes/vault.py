@@ -233,6 +233,7 @@ def api_credentials():
                 "username": record["username"],
                 "url": record.get("url", ""),
                 "notes": record.get("notes", ""),
+                "created_at": row["created_at"].isoformat(),
                 "updated_at": row["updated_at"].isoformat(),
             }
         )
